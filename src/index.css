@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Design tokens — the reference's black/gold system, re-mapped to
+   deep navy / white / ice-blue for RP Saibabu.
+---------------------------------------------------------------- */
+@theme {
+  --color-navy-950: #040a18;
+  --color-navy-900: #071230;
+  --color-navy-850: #0a1838;
+  --color-navy-800: #0d1f4a;
+  --color-navy-700: #14306b;
+  --color-ice: #9cc3ff;
+  --color-ice-soft: #cfe0ff;
+  --color-royal: #2f6bff;
+  --color-steel: #5d6f94;
+  --color-ink: #e6edf8;
+  --color-muted: #93a3c2;
+  --color-dim: #5e6e90;
+
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Herr Von Muellerhoff", cursive;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-navy-950);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--color-ice);
+  color: var(--color-navy-950);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Custom cursor only on precise pointers */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------
+   Typography helpers (reference: Bebas + bg-clip gradient lines)
+---------------------------------------------------------------- */
+.text-grad-silver {
+  background-image: linear-gradient(180deg, #ffffff 0%, #c9d8f0 55%, #5d6f94 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-grad-ice {
+  background-image: linear-gradient(180deg, #e4efff 0%, #8fb8ff 50%, #2b4e9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(156, 195, 255, 0.35);
+}
+
+.hairline {
+  background: linear-gradient(90deg, rgba(156, 195, 255, 0.85), rgba(93, 111, 148, 0.4), transparent);
+}
+.hairline-center {
+  background: linear-gradient(90deg, transparent, rgba(156, 195, 255, 0.7), transparent);
+}
+
+/* Inline-block wrappers used by the split-text reveal so descenders
+   are not clipped by the mask. */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Subtle film grain over the whole page */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+/* Logo marquee */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after,
+  .marquee-track {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
